@@ -102,10 +102,10 @@ const TESTIMONIALS = [
 const whatsappMessage = encodeURIComponent(
   "Hey Area 51, I want to visit and check availability.",
 );
-const WHATSAPP_LINK = `https://wa.me/918888921338?text=${whatsappMessage}`;
-const INSTAGRAM_LINK =
-  "https://www.instagram.com/area51_csn?igsh=MWVmbTBibjU3Nm00dA==";
-const MAP_LINK = "https://maps.app.goo.gl/kh2vxng3qoN6iKJ66";
+const WHATSAPP_LINK = `https://api.whatsapp.com/send?phone=918888921338&text=${whatsappMessage}`;
+const INSTAGRAM_LINK = "https://www.instagram.com/area51_csn/";
+const MAP_LINK =
+  "https://www.google.com/maps/place/Area+51/@19.8589153,75.3147822,656m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bdb999d5835be75:0x9344ecf60e50cc5c!8m2!3d19.8589103!4d75.3173571!16s%2Fg%2F11x_qccscx";
 
 const reveal = {
   hidden: { opacity: 0, y: 30 },
@@ -139,6 +139,8 @@ const Home = () => {
           <a
             className="nav-whatsapp"
             href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
             data-testid="nav-whatsapp-link"
           >
             <MessageCircle size={16} /> Chat
@@ -181,6 +183,8 @@ const Home = () => {
             >
               <a
                 href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
                 data-testid="hero-whatsapp-cta-link"
               >
                 <MessageCircle size={18} /> Message on WhatsApp
@@ -389,13 +393,22 @@ const Home = () => {
 
               <div className="contact-line" data-testid="contact-instagram-row">
                 <Instagram size={18} />
-                <p data-testid="contact-instagram-text">@area51_csn</p>
+                <a
+                  href={INSTAGRAM_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="contact-instagram-text"
+                >
+                  @area51_csn
+                </a>
               </div>
 
               <div className="contact-actions" data-testid="contact-actions-group">
                 <a
                   href={INSTAGRAM_LINK}
                   className="contact-action"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   data-testid="contact-instagram-link"
                 >
                   Instagram @area51_csn <ArrowUpRight size={15} />
@@ -403,6 +416,8 @@ const Home = () => {
                 <a
                   href={MAP_LINK}
                   className="contact-action"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   data-testid="contact-map-link"
                 >
                   Open Location <ArrowUpRight size={15} />
@@ -410,6 +425,8 @@ const Home = () => {
                 <a
                   href={WHATSAPP_LINK}
                   className="contact-action"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   data-testid="contact-whatsapp-link"
                 >
                   WhatsApp +91 8888921338 <ArrowUpRight size={15} />
@@ -423,6 +440,8 @@ const Home = () => {
       <a
         href={WHATSAPP_LINK}
         className="floating-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
         data-testid="floating-whatsapp-button"
       >
         <MessageCircle size={18} />
