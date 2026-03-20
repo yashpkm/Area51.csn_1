@@ -46,6 +46,12 @@ Use the attached images to design a landing page for **Area 51**.
 - Reworked external link handling again for maximum compatibility: direct Instagram/Google Maps/WhatsApp URLs with `target="_blank"` and clear button actions.
 - Mobile usability tweak: moved floating WhatsApp button upward to avoid overlap with the bottom emergent badge.
 
+## Iteration Update (Vercel Mobile Image Reliability)
+- Optimized all venue/gallery assets into local compressed images under `/frontend/public/media` for faster and more reliable loading.
+- Updated landing page to use local optimized image paths instead of heavy remote originals.
+- Added lazy loading + async decoding for non-critical images (amenities, about background, gallery).
+- Kept all Real Shots images as requested while improving iOS visibility and Android load speed.
+
 ## Testing Status
 - Self-tested with screenshot flow on public URL
 - Testing agent run complete: `/app/test_reports/iteration_1.json`

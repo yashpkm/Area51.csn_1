@@ -14,47 +14,41 @@ import { Button } from "@/components/ui/button";
 const LOGO_URL = "/logo-transparent.png";
 
 const VENUE_IMAGES = {
-  hero:
-    "https://customer-assets.emergentagent.com/job_classified-pages/artifacts/zedooz8h_WhatsApp%20Image%202026-03-12%20at%2019.53.jpeg",
-  aboutBackdrop:
-    "https://customer-assets.emergentagent.com/job_classified-pages/artifacts/e3xojvpt_WhatsApp%20Image%202026-03-12%20at%2019.29.5j.jpeg",
-  outdoorCourt:
-    "https://customer-assets.emergentagent.com/job_8802cd2a-902b-46e1-9bc3-788961602526/artifacts/fpyfawqe_WhatsApp%20Image%202026-03-17%20at%2017.20.33%20%281%29.jpeg",
-  indoorCourt:
-    "https://customer-assets.emergentagent.com/job_8802cd2a-902b-46e1-9bc3-788961602526/artifacts/t2ey0bnl_WhatsApp%20Image%202026-03-17%20at%2017.20.34%20%282%29.jpeg",
-  snooker:
-    "https://customer-assets.emergentagent.com/job_8802cd2a-902b-46e1-9bc3-788961602526/artifacts/itfzam43_WhatsApp%20Image%202026-03-17%20at%2017.20.35.jpeg",
-  cafe:
-    "https://customer-assets.emergentagent.com/job_classified-pages/artifacts/bnj74xtj_WhatsApp%20Image%202026-03-12%20at%2019.29.54.jpeg",
+  hero: "/media/hero-bg.jpg",
+  aboutBackdrop: "/media/about-bg.jpg",
+  outdoorCourt: "/media/outdoor-court.jpg",
+  indoorCourt: "/media/indoor-court.jpg",
+  snooker: "/media/snooker.jpg",
+  cafe: "/media/cafe.jpg",
 };
 
 const GALLERY_IMAGES = [
   {
-    src: "https://customer-assets.emergentagent.com/job_8802cd2a-902b-46e1-9bc3-788961602526/artifacts/do5gdinm_WhatsApp%20Image%202026-03-17%20at%2017.20.33.jpeg",
+    src: "/media/gallery-1.jpg",
     caption: "Lantern-lit entrance lane",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_8802cd2a-902b-46e1-9bc3-788961602526/artifacts/fpyfawqe_WhatsApp%20Image%202026-03-17%20at%2017.20.33%20%281%29.jpeg",
+    src: "/media/gallery-2.jpg",
     caption: "Outdoor pickleball under lights",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_8802cd2a-902b-46e1-9bc3-788961602526/artifacts/t2ey0bnl_WhatsApp%20Image%202026-03-17%20at%2017.20.34%20%282%29.jpeg",
+    src: "/media/gallery-3.jpg",
     caption: "Indoor pickleball arena",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_8802cd2a-902b-46e1-9bc3-788961602526/artifacts/itfzam43_WhatsApp%20Image%202026-03-17%20at%2017.20.35.jpeg",
+    src: "/media/gallery-4.jpg",
     caption: "Premium snooker area",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_classified-pages/artifacts/rwi4h0gn_WhatsApp%20Image%202026-03-12%20at%2019.30.00.jpeg",
+    src: "/media/gallery-5.jpg",
     caption: "Snooker space by night",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_classified-pages/artifacts/8t05kz73_WhatsApp%20Image%202026-03-12%20at%2019.30.32.jpeg",
+    src: "/media/gallery-6.jpg",
     caption: "Game ➜ Set ➜ Sip mood",
   },
   {
-    src: "https://customer-assets.emergentagent.com/job_classified-pages/artifacts/bnj74xtj_WhatsApp%20Image%202026-03-12%20at%2019.29.54.jpeg",
+    src: "/media/gallery-7.jpg",
     caption: "Late-night cafe vibe",
   },
 ];
@@ -153,6 +147,8 @@ const Home = () => {
           src={VENUE_IMAGES.hero}
           alt="Area 51 entrance sign"
           className="hero-background"
+          loading="eager"
+          fetchPriority="high"
           data-testid="hero-background-image"
         />
         <div className="hero-overlay" data-testid="hero-overlay" />
@@ -164,6 +160,8 @@ const Home = () => {
             src={LOGO_URL}
             alt="Area 51 Play Chill logo"
             className="hero-logo"
+            loading="eager"
+            fetchPriority="high"
             data-testid="hero-logo-image"
           />
           <p className="class-label" data-testid="hero-classified-label">
@@ -232,6 +230,8 @@ const Home = () => {
             src={VENUE_IMAGES.aboutBackdrop}
             alt="Area 51 ambience lights"
             className="about-background-image"
+            loading="lazy"
+            decoding="async"
             data-testid="about-background-image"
           />
           <div className="about-background-overlay" data-testid="about-background-overlay" />
@@ -279,6 +279,8 @@ const Home = () => {
                   <img
                     src={amenity.image}
                     alt={amenity.title}
+                    loading="lazy"
+                    decoding="async"
                     style={
                       amenity.imagePosition
                         ? { objectPosition: amenity.imagePosition }
@@ -322,6 +324,9 @@ const Home = () => {
                   <img
                     src={item.src}
                     alt={item.caption}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 620px) 100vw, (max-width: 1040px) 50vw, 25vw"
                     data-testid={`gallery-image-${index + 1}`}
                   />
                   <figcaption data-testid={`gallery-caption-${index + 1}`}>
