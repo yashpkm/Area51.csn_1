@@ -51,6 +51,7 @@ Use the attached images to design a landing page for **Area 51**.
 - Updated landing page to use local optimized image paths instead of heavy remote originals.
 - Added lazy loading + async decoding for non-critical images (amenities, about background, gallery).
 - Kept all Real Shots images as requested while improving iOS visibility and Android load speed.
+- Added tiny low-res blur placeholders (`gallery-*-thumb.jpg`) with progressive fade-in so Real Shots appears instantly on slow networks.
 
 ## Testing Status
 - Self-tested with screenshot flow on public URL

@@ -431,9 +431,50 @@ h2 {
 
 .gallery-item img {
     width: 100%;
-    aspect-ratio: 3 / 4;
     object-fit: cover;
     object-position: center;
+}
+
+.progressive-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #101010;
+}
+
+.progressive-thumb,
+.progressive-full {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.progressive-thumb {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: blur(15px);
+    transition: opacity 0.42s ease;
+}
+
+.progressive-thumb.is-loaded {
+    opacity: 0;
+}
+
+.progressive-full {
+    opacity: 0;
+    transform: scale(1.02);
+    transition:
+        opacity 0.45s ease,
+        transform 0.65s ease;
+}
+
+.progressive-full.is-loaded {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .gallery-item figcaption {

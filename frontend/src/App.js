@@ -1,4 +1,5 @@
 import "@/App.css";
+import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { motion } from "framer-motion";
 import Marquee from "react-fast-marquee";
@@ -25,30 +26,37 @@ const VENUE_IMAGES = {
 const GALLERY_IMAGES = [
   {
     src: "/media/gallery-1.jpg",
+    thumb: "/media/gallery-1-thumb.jpg",
     caption: "Lantern-lit entrance lane",
   },
   {
     src: "/media/gallery-2.jpg",
+    thumb: "/media/gallery-2-thumb.jpg",
     caption: "Outdoor pickleball under lights",
   },
   {
     src: "/media/gallery-3.jpg",
+    thumb: "/media/gallery-3-thumb.jpg",
     caption: "Indoor pickleball arena",
   },
   {
     src: "/media/gallery-4.jpg",
+    thumb: "/media/gallery-4-thumb.jpg",
     caption: "Premium snooker area",
   },
   {
     src: "/media/gallery-5.jpg",
+    thumb: "/media/gallery-5-thumb.jpg",
     caption: "Snooker space by night",
   },
   {
     src: "/media/gallery-6.jpg",
+    thumb: "/media/gallery-6-thumb.jpg",
     caption: "Game ➜ Set ➜ Sip mood",
   },
   {
     src: "/media/gallery-7.jpg",
+    thumb: "/media/gallery-7-thumb.jpg",
     caption: "Late-night cafe vibe",
   },
 ];
@@ -104,6 +112,38 @@ const MAP_LINK =
 const reveal = {
   hidden: { opacity: 0, y: 30 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+const ProgressiveGalleryImage = ({
+  src,
+  thumb,
+  alt,
+  dataTestId,
+  thumbTestId,
+}) => {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div className="progressive-image" data-testid={`${dataTestId}-wrapper`}>
+      <img
+        src={thumb}
+        alt=""
+        aria-hidden="true"
+        className={`progressive-thumb ${loaded ? "is-loaded" : ""}`}
+        data-testid={thumbTestId}
+      />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        sizes="(max-width: 620px) 100vw, (max-width: 1040px) 50vw, 25vw"
+        className={`progressive-full ${loaded ? "is-loaded" : ""}`}
+        onLoad={() => setLoaded(true)}
+        data-testid={dataTestId}
+      />
+    </div>
+  );
 };
 
 const Home = () => {
@@ -321,13 +361,12 @@ const Home = () => {
                   key={item.src}
                   data-testid={`gallery-item-${index + 1}`}
                 >
-                  <img
+                  <ProgressiveGalleryImage
                     src={item.src}
+                    thumb={item.thumb}
                     alt={item.caption}
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(max-width: 620px) 100vw, (max-width: 1040px) 50vw, 25vw"
-                    data-testid={`gallery-image-${index + 1}`}
+                    dataTestId={`gallery-image-${index + 1}`}
+                    thumbTestId={`gallery-image-thumb-${index + 1}`}
                   />
                   <figcaption data-testid={`gallery-caption-${index + 1}`}>
                     {item.caption}
